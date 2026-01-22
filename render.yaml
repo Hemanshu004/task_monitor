@@ -21,27 +21,7 @@ services:
           name: teamflow-db
           property: connectionString
       - key: FRONTEND_URL
-        value: https://teamflow-frontend.onrender.com
-
-  # Frontend Static Site
-  - type: web
-    name: teamflow-frontend
-    env: static
-    plan: free
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        value: https://teamflow-api.onrender.com
+        value: https://task-monitor.vercel.app
 
 databases:
   - name: teamflow-db
